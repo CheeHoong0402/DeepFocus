@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow | Study Productivity Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav>
+            <button class="nav-btn active" data-tab="focus">
+                <i class="fas fa-clock"></i> Focus
+            </button>
+            <button class="nav-btn" data-tab="habits">
+                <i class="fas fa-seedling"></i> Growth
+            </button>
+            <button class="nav-btn" data-tab="stats">
+                <i class="fas fa-chart-pie"></i> Stats
+            </button>
+        </nav>
+
+        <main class="dashboard-content">
+            <!-- Focus Tab (Pomodoro) -->
+            <section id="focus" class="tab-content active">
+                <div class="section-header">
+                    <h2>Deep Focus</h2>
+                </div>
+                
+                <div class="timer-card">
+                    <div class="timer-presets">
+                        <button class="timer-btn secondary active" data-time="1500">Pomodoro</button>
+                        <button class="timer-btn secondary" data-time="300">Short Break</button>
+                        <button class="timer-btn secondary" data-time="900">Long Break</button>
+                    </div>
+                    
+                    <div class="timer-display" id="timerText">25:00</div>
+                    
+                    <div class="timer-controls">
+                        <button class="timer-btn primary" id="timerStart">START</button>
+                        <button class="timer-btn secondary" id="timerReset">RESET</button>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-fill" id="timerProgress"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Habits Tab -->
+            <section id="habits" class="tab-content">
+                <div class="section-header">
+                    <h2>Daily Habits</h2>
+                </div>
+
+                <div class="habits-layout">
+                    <div class="stats-card">
+                        <div class="tree-container">
+                            <div id="treeGraphic" class="tree-graphic stage-0"></div>
+                            <div id="wateringEffect" class="watering-effect"></div>
+                        </div>
+                        <div id="treeLabel" style="text-align:center; font-size:14px; font-weight:800; color:var(--text-secondary); letter-spacing:2px; margin-bottom:20px;">SEED</div>
+                        
+                        <div class="stat-grid">
+                            <div class="mini-stat">
+                                <div class="mini-stat-val" id="statToday">0%</div>
+                                <div class="mini-stat-label">Done</div>
+                            </div>
+                            <div class="mini-stat">
+                                <div class="mini-stat-val" id="statCount">0</div>
+                                <div class="mini-stat-label">Total</div>
+                            </div>
+                            <div class="mini-stat">
+                                <div class="mini-stat-val" id="statStreak">0</div>
+                                <div class="mini-stat-label">Streak</div>
+                            </div>
+                        </div>
+                        
+                        <div id="motivationMsg" style="font-size:14px; font-style:italic; color:var(--text-secondary); text-align:center;">Plant a habit, grow a tree.</div>
+                    </div>
+
+                    <div class="habits-main">
+                        <form class="add-habit-bar" id="addHabitForm">
+                            <input type="text" id="habitInput" placeholder="What's your next habit?" required autocomplete="off">
+                            <button type="submit" class="add-habit-btn">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </form>
+
+                        <div class="habits-list" id="habitsList">
+                            <!-- Habits injected here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Tab -->
+            <section id="stats" class="tab-content">
+                <div class="section-header">
+                    <h2>Historical Insights</h2>
+                </div>
+                <div class="stats-card" style="max-width: 600px; margin: 0 auto; padding: 40px; text-align: center;">
+                    <i class="fas fa-chart-line" style="font-size: 48px; color: var(--accent-color); margin-bottom: 20px; opacity: 0.5;"></i>
+                    <p style="color: var(--text-secondary);">Your long-term productivity data will appear here as you complete more sessions.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <audio id="timerSound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3"></audio>
+    <script src="js/script.js"></script>
+</body>
+</html>
